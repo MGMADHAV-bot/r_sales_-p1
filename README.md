@@ -1,4 +1,4 @@
--- SQL retail project 1
+'''-- SQL retail project 1
 CREATE DATABASE pg_admin_p1;
 
 DROP TABLE IF EXISTS r_sales;
@@ -16,7 +16,7 @@ CREATE TABLE r_sales(
 		cogs FLOAT,
 		total_sale FLOAT
 	);
-
+	'''
 SELECT * FROM r_sales;
 
 
@@ -52,36 +52,42 @@ SELECT COUNT(DISTINCT customer_id) AS total_sale FROM r_sales
 
 -- Data analysis & bussiness key problems & answer
 
--- Q.1 Write a SQL query to retrieve all columns for sales made on '2022-11-05'
+1.  **Write a SQL query to retrieve all columns for sales made on '2022-11-05**:
+   '''sql
 	SELECT * FROM r_sales
 	WHERE sale_date = '2022-11-05';
-	
--- Q.2 Write a SQL query to retrieve all transactions where the category is 'Clothing' and the quantity sold is more than 3 in the month of Nov-2022
+	'''
+2. **Write a SQL query to retrieve all transactions where the category is 'Clothing' and the quantity sold is more than 3 in the month of Nov-2022**:
+   '''sql
 	SELECT * FROM  r_sales
 	WHERE category = 'Clothing'
 	AND
 	TO_CHAR ( sale_date, 'YYYY-MM') = '2022-11'
 	AND 
 	quantity > 3
-	
--- Q.3 Write a SQL query to calculate the total sales (total_sale) for each category.
+	'''
+   3.**Write a SQL query to calculate the total sales (total_sale) for each category**:
+   '''sql
 	SELECT 
 	category,
 	SUM(total_sale) AS net_sale 
 	FROM r_sales
 	GROUP BY category;
-
--- Q.4 Write a SQL query to find the average age of customers who purchased items from the 'Beauty' category.
+	'''
+   4.**Write a SQL query to find the average age of customers who purchased items from the 'Beauty' category**:
+      '''sql
 	SELECT ROUND(AVG(age),2) AS avg_age
 	FROM r_sales
 	WHERE category ='Beauty'
-	
+	'''
 
--- Q.5 Write a SQL query to find all transactions where the total_sale is greater than 1000.
+   5.**Write a SQL query to find all transactions where the total_sale is greater than 1000**:
+   '''sql
 	SELECT * FROM r_sales 
 	WHERE total_sale  >1000
-
--- Q.6 Write a SQL query to find the total number of transactions (transaction_id) made by each gender in each category.
+	'''
+   6.**Write a SQL query to find the total number of transactions (transaction_id) made by each gender in each category**:
+   '''sql
 	SELECT 
 	category,
 	gender,
@@ -89,8 +95,9 @@ SELECT COUNT(DISTINCT customer_id) AS total_sale FROM r_sales
 	FROM r_sales
 	GROUP BY category, gender
 	ORDER BY 1
-	
--- Q.7 Write a SQL query to calculate the average sale for each month. Find out best selling month in each year.
+	'''
+   7.**Write a SQL query to calculate the average sale for each month. Find out best selling month in each year**:
+   '''sql
 	SELECT 
     EXTRACT(YEAR FROM sale_date) AS sale_year,
     EXTRACT(MONTH FROM sale_date) AS sale_month,
@@ -99,23 +106,26 @@ SELECT COUNT(DISTINCT customer_id) AS total_sale FROM r_sales
 FROM r_sales
 GROUP BY 1, 2
 ORDER BY sale_year, total_monthly_sale DESC;
-	
--- Q.8 Write a SQL query to find the top 5 customers based on the highest total sales
+'''
+   8.**Write a SQL query to find the top 5 customers based on the highest total sales**:
+   '''sql
 	SELECT  customer_id,  
 	SUM(total_sale) AS t_sale 
 	FROM r_sales
 	GROUP BY 1
 	ORDER BY 2 DESC
 	LIMIT 5
+'''
 
-
--- Q.9 Write a SQL query to find the number of unique customers who purchased items from each category.
+9.**Write a SQL query to find the number of unique customers who purchased items from each category**:
+'''sql
 	SELECT category,
 	COUNT(DISTINCT customer_id) AS unique_customer
 	FROM r_sales
 	GROUP BY category
-
--- Q.10 Write a SQL query to create each shift and number of orders (Example Morning <=12, Afternoon Between 12 & 17, Evening >17)
+'''
+10.**Write a SQL query to create each shift and number of orders (Example Morning <=12, Afternoon Between 12 & 17, Evening >17)**:
+'''sql
 	WITH hourly_sale
 	AS
 	( 
@@ -129,6 +139,7 @@ ORDER BY sale_year, total_monthly_sale DESC;
 	)
 	SELECT 
 	shift,
+'''
 	COUNT(*) AS total_orders
 	FROM hourly_sale
 	GROUP BY shift
