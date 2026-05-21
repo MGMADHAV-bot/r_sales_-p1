@@ -66,6 +66,7 @@ SELECT COUNT(DISTINCT customer_id) AS total_sale FROM r_sales
 	AND 
 	quantity > 3
 	'''
+
    3.**Write a SQL query to calculate the total sales (total_sale) for each category**:
    '''sql
 	SELECT 
@@ -74,8 +75,9 @@ SELECT COUNT(DISTINCT customer_id) AS total_sale FROM r_sales
 	FROM r_sales
 	GROUP BY category;
 	'''
+
    4.**Write a SQL query to find the average age of customers who purchased items from the 'Beauty' category**:
-      '''sql
+   '''sql
 	SELECT ROUND(AVG(age),2) AS avg_age
 	FROM r_sales
 	WHERE category ='Beauty'
@@ -86,6 +88,7 @@ SELECT COUNT(DISTINCT customer_id) AS total_sale FROM r_sales
 	SELECT * FROM r_sales 
 	WHERE total_sale  >1000
 	'''
+
    6.**Write a SQL query to find the total number of transactions (transaction_id) made by each gender in each category**:
    '''sql
 	SELECT 
@@ -96,8 +99,9 @@ SELECT COUNT(DISTINCT customer_id) AS total_sale FROM r_sales
 	GROUP BY category, gender
 	ORDER BY 1
 	'''
-   7.**Write a SQL query to calculate the average sale for each month. Find out best selling month in each year**:
-   '''sql
+
+ 7.**Write a SQL query to calculate the average sale for each month. Find out best selling month in each year**:
+'''sql
 	SELECT 
     EXTRACT(YEAR FROM sale_date) AS sale_year,
     EXTRACT(MONTH FROM sale_date) AS sale_month,
@@ -107,8 +111,9 @@ FROM r_sales
 GROUP BY 1, 2
 ORDER BY sale_year, total_monthly_sale DESC;
 '''
+
    8.**Write a SQL query to find the top 5 customers based on the highest total sales**:
-   '''sql
+'''sql
 	SELECT  customer_id,  
 	SUM(total_sale) AS t_sale 
 	FROM r_sales
@@ -124,6 +129,7 @@ ORDER BY sale_year, total_monthly_sale DESC;
 	FROM r_sales
 	GROUP BY category
 '''
+
 10.**Write a SQL query to create each shift and number of orders (Example Morning <=12, Afternoon Between 12 & 17, Evening >17)**:
 '''sql
 	WITH hourly_sale
